@@ -18,7 +18,7 @@ print("Статус:", feed.get("status"), "Видео в ленте:", len(feed
 
 if feed.entries and feed.entries[0].id != last_id:
     video = feed.entries[0]
-    text = f'Вышло новое видео!\n{html.escape(video.title)}\n<a href="{video.link}">Смотреть</a>'
+    text = f'Вышло новое видео!\n<a href="{video.link}">{html.escape(video.title)}</a>'
     data = {"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML"}
     response = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", data=data, timeout=20)
     result = response.json()
